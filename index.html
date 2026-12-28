@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#111322">
+  <title>HouyNano · iPad, Phone &amp; Desktop</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header>
+    <img src="icon.svg" width="40" height="40" alt="HouyNano">
+    <div class="brand">
+      <strong>HouyNano</strong>
+      <small>Web App · iPhone, iPad, Android &amp; PC</small>
+    </div>
+    <span id="badge" class="pill">READY</span>
+  </header>
+
+  <main>
+    <section class="card">
+      <div class="card-head">
+        <h2>1. Telegram Channel</h2>
+        <span id="serverState" class="pill subtle">Checking…</span>
+      </div>
+      <div id="sharedActions" class="btn-row">
+        <a id="openBotLink" class="btn secondary" target="_blank" rel="noopener">🤖 Open Bot in Telegram</a>
+        <a id="addChannelLink" class="btn secondary" target="_blank" rel="noopener">➕ Add Bot to Channel</a>
+      </div>
+      <p id="botHint" class="hint">Shared Bot hides the Bot Token — just add the bot as Admin in your private channel.</p>
+      <label class="field">
+        Chat / Channel ID
+        <input id="chatId" type="text" placeholder="-1001234567890" autocomplete="off" inputmode="text">
+      </label>
+      <details class="advanced">
+        <summary>Advanced Settings</summary>
+        <label class="field">
+          API Server Preset
+          <select id="preset">
+            <option value="render">Render Bridge · Shared Bot (150 MB)</option>
+            <option value="cloud">Telegram Cloud · Own Token (35 MB)</option>
+            <option value="custom">Custom URL (max 1900 MB)</option>
+          </select>
+        </label>
+        <label class="field">
+          API Base URL
+          <input id="apiBase" type="url" placeholder="https://houynano-tg-bridge.onrender.com" autocomplete="off">
+        </label>
+        <label class="toggle-row">
+          <span>Use Shared Bot (No Token needed)</span>
+          <input id="useShared" type="checkbox" checked>
+        </label>
+        <label id="tokenRow" class="field" hidden>
+          Bot Token (only if not using Shared Bot)
+          <input id="botToken" type="password" placeholder="123456:ABC-..." autocomplete="off">
+        </label>
+        <label class="field">
+          Part size (MB · 45 cloud / 1900 local)
+          <input id="partMB" type="number" min="5" max="1900" value="150">
+        </label>
+      </details>
+      <button id="testBtn" class="btn secondary full" type="button">Test Telegram Connection</button>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>2. Upload Video (iPhone / iPad / PC)</h2>
+        <span class="pill ok">ALL DEVICES</span>
+      </div>
+      <p class="hint">On iPhone/iPad: record screen with Control Center, then select the video from Photos or Files to upload straight to Telegram.</p>
+      <label class="file-drop" for="fileInput">
+        <span>📁 Choose Video(s) from Photos / Files</span>
+        <input id="fileInput" type="file" accept="video/*" multiple>
+      </label>
+      <div id="fileQueue" class="queue" hidden></div>
+      <button id="uploadBtn" class="btn primary full" type="button" hidden>⬆ Upload to Telegram</button>
+      <progress id="uploadProgress" max="100" value="0" hidden></progress>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>3. Live Record &amp; Auto-Upload</h2>
+        <span id="recBadge" class="pill subtle">IDLE</span>
+      </div>
+      <p id="screenTip" class="hint"></p>
+      <div class="toggle-row">
+        <span>Include Microphone</span>
+        <input id="micToggle" type="checkbox">
+      </div>
+      <div class="btn-row">
+        <button id="screenBtn" class="btn primary" type="button">🖥 Screen Record</button>
+        <button id="camBtn" class="btn secondary" type="button">📷 Camera Record</button>
+      </div>
+      <div id="liveBox" class="live-box" hidden>
+        <strong id="recTimer">00:00:00</strong>
+        <video id="livePreview" autoplay muted playsinline></video>
+        <button id="stopBtn" class="btn danger full" type="button">■ Stop &amp; Finish Upload</button>
+      </div>
+    </section>
+
+    <section class="card status-card">
+      <h2>Status</h2>
+      <p id="status" role="status">Ready. Select a video or start recording.</p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
