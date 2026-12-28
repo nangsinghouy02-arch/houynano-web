@@ -1,0 +1,16 @@
+{
+  "name": "HouyNano · Mobile & Desktop Recorder",
+  "short_name": "HouyNano",
+  "description": "Record or upload videos straight to Telegram (Shared Bot · No Token needed).",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#111322",
+  "theme_color": "#111322",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
